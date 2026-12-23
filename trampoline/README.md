@@ -39,7 +39,7 @@ Gamepad virker også (A = sats, X = lukket, Y = hoftebøjet, skulderknapper = sk
 - **Realistiske højder i roligt tempo:** tyngdepunktet løftes ca. 3,6 m (flyvetid ~1,7 s) uden træning og ~5,3 m (~2,1 s) med fuld Kraft – som hos eliten. Højden holdes med gode satser og falder kun ved dårlig timing eller landing væk fra midten (op til 25 % ved kanten). Spillet kører i 70 % tempo, og kameraet følger med op.
 - **FIG-mål:** dug 4,28 × 2,14 m, ramme 5,05 × 2,91 m, 1,15 m over gulvet.
 - **Rigtig fysik:** impulsmomentet er bevaret i luften, så man roterer hurtigere, når man lukker. Dugen er en fjeder, der bøjer ned under fødderne.
-- **Grafik: Neon** – springeren tegnes som en glødende silhuet, og dugen pulserer ved landing. To baner: **Neon** (standard) og **Klubhallen**, hvor samme springer og trampolin (samme form og størrelse) er tegnet i rigtige farver med lys og skygge – en herrespringer i blå trøje, hvide bukser og kort hår på en FIG-trampolin med stålstel, blå puder og sort dug.
+- **Grafik:** to baner. **Neon** (standard) tegner springeren som en glødende silhuet på en pulserende dug. **Klubhallen** er en gymnastikhal i 2D med rigtigt perspektiv: murstensvæg, vinduer med lysstråler, blankt stavgulv, tilskuere, træner og redskaber. Trampolinen har stålstel, puder, fjedre og en vævet dug, der buler ned under fødderne. Springeren har muskelform, hænder, fødder og et ansigt, der drejer med rundt i skruerne. På langsomme enheder sænkes opløsningen automatisk.
 - **3D-krop tegnet fra siden:** skruer kan ses ordentligt (forfra/bagfra), og lemmerne tegnes i dybderækkefølge.
 - **Pointsystem som i FIG-trampolin:** D (sværhedsgrad), E (udførelse med fradrag), T (flyvetid) og H (placering). Springene får FIG-koder, fx `8 2 0 o` for en hel-ind lukket, og rigtige navne som Barani, Rudi, Randy, Miller og Triffus.
 - **Spiltyper:** fri leg med kombinationer og konkurrence med 10 elementer (begge altid fuldt trænet) samt 60 sekunders tidsløb.
@@ -58,7 +58,8 @@ Gamepad virker også (A = sats, X = lukket, Y = hoftebøjet, skulderknapper = sk
 | `js/challenges.js` | Baner og udfordringer |
 | `js/game.js` | Spilløkke, spiltyper og demo-bot |
 | `js/tumbling.js` | Power Tumbling: serie, timing, afslutning, point og tegning af tumblingbanen |
-| `js/render.js`, `js/arenas.js` | Grafik |
+| `js/render.js`, `js/arenas.js` | Kamera, Neon-grafik og effekter |
+| `js/hall.js` | Klubhallen: hal, trampolin og springer |
 | `js/ui.js`, `js/input.js`, `js/audio.js`, `js/share.js` | Menuer, input, lyd og udfordringslinks |
 
 Tests: `npm run test:trampolin` (fra roden af repoet).

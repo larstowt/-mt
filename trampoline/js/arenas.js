@@ -1,4 +1,4 @@
-// Procedurelt tegnede baggrunde for de fire baner.
+// Procedurelt tegnede baggrunde for banerne (Klubhallen ligger i hall.js).
 (function (G) {
   'use strict';
   const TR = G.TR;
@@ -38,113 +38,6 @@
     const ppm = cam.ppm * f;
     const fy = TR.lerp(cam.H * 0.62, cam.floorY, f);
     return { ppm, sx: (x) => cam.W / 2 + x * ppm, sy: (y) => fy - y * ppm, fy };
-  }
-
-  // ---------- Klubhallen ----------
-  function hall(ctx, cam, t) {
-    const { W, H, floorY } = cam;
-    ctx.fillStyle = vgrad(ctx, 0, floorY, [[0, '#4a5878'], [0.5, '#7d8aa6'], [1, '#a89a86']]);
-    ctx.fillRect(0, 0, W, floorY);
-    const L = layerMap(cam, 0.55);
-    // Vinduer højt oppe
-    for (let i = -6; i <= 6; i++) {
-      const x = L.sx(i * 3.2), y = L.sy(7.6), w = 2.2 * L.ppm, h = 2.2 * L.ppm;
-      ctx.fillStyle = vgrad(ctx, y, y + h, [[0, '#9fd3ff'], [1, '#e8f6ff']]);
-      ctx.fillRect(x - w / 2, y, w, h);
-      ctx.strokeStyle = 'rgba(80,90,110,0.6)';
-      ctx.lineWidth = Math.max(1, 0.06 * L.ppm);
-      ctx.strokeRect(x - w / 2, y, w, h);
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.moveTo(x - w / 2, y + h / 2); ctx.lineTo(x + w / 2, y + h / 2); ctx.stroke();
-    }
-    // Lysstråler
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    for (let i = -6; i <= 6; i++) {
-      const x = L.sx(i * 3.2), y = L.sy(6.5);
-      const a = 0.035 + 0.015 * Math.sin(t * 0.3 + i);
-      const g = ctx.createLinearGradient(x, y, x + 3 * L.ppm, floorY);
-      g.addColorStop(0, `rgba(255,248,220,${a})`); g.addColorStop(1, 'rgba(255,248,220,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.moveTo(x - 1.1 * L.ppm, y); ctx.lineTo(x + 1.1 * L.ppm, y);
-      ctx.lineTo(x + 4.2 * L.ppm, floorY); ctx.lineTo(x + 1.2 * L.ppm, floorY); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-    // Ribbe (wall bars)
-    const R = layerMap(cam, 0.7);
-    for (const side of [-1, 1]) {
-      for (let j = 0; j < 4; j++) {
-        const cx = R.sx(side * (7.5 + j * 1.0));
-        const top = R.sy(3.2), bot = R.fy;
-        ctx.fillStyle = '#b07a45';
-        ctx.fillRect(cx - 0.05 * R.ppm, top, 0.1 * R.ppm, bot - top);
-        ctx.fillRect(cx + 0.85 * R.ppm, top, 0.1 * R.ppm, bot - top);
-        ctx.strokeStyle = '#c9965e';
-        ctx.lineWidth = Math.max(1, 0.05 * R.ppm);
-        for (let k = 0; k < 14; k++) {
-          const yy = top + (k + 0.5) * (bot - top) / 14;
-          ctx.beginPath(); ctx.moveTo(cx, yy); ctx.lineTo(cx + 0.9 * R.ppm, yy); ctx.stroke();
-        }
-      }
-    }
-    // Vimpler
-    ctx.lineWidth = 1;
-    const cols = ['#e63946', '#f1faee', '#457b9d', '#ffd166', '#2a9d8f'];
-    ctx.strokeStyle = 'rgba(60,60,60,0.5)';
-    const y0 = L.sy(6.4);
-    ctx.beginPath(); ctx.moveTo(0, y0); ctx.quadraticCurveTo(W / 2, y0 + 0.8 * L.ppm, W, y0); ctx.stroke();
-    for (let i = 0; i < 30; i++) {
-      const u = i / 29, x = u * W;
-      const y = y0 + 4 * u * (1 - u) * 0.4 * L.ppm * 2 * 0.5 + 0.0;
-      const sw = Math.sin(t * 2 + i) * 0.04 * L.ppm;
-      ctx.fillStyle = cols[i % cols.length];
-      ctx.beginPath(); ctx.moveTo(x - 0.18 * L.ppm, y); ctx.lineTo(x + 0.18 * L.ppm, y); ctx.lineTo(x + sw, y + 0.45 * L.ppm); ctx.closePath(); ctx.fill();
-    }
-    // Loftslamper
-    for (let i = -5; i <= 5; i++) {
-      const x = L.sx(i * 3.6), y = L.sy(9.8);
-      glow(ctx, x, y, 1.6 * L.ppm, 'rgba(255,255,230,A)', 0.55);
-      ctx.fillStyle = '#fffbe6';
-      ctx.fillRect(x - 0.5 * L.ppm, y - 0.06 * L.ppm, L.ppm, 0.12 * L.ppm);
-    }
-    // Trampolin i baggrunden
-    const Bk = layerMap(cam, 0.45);
-    ctx.fillStyle = 'rgba(40,70,120,0.35)';
-    const bx = Bk.sx(-9), by = Bk.sy(1.15);
-    ctx.fillRect(bx, by, 5.2 * Bk.ppm, 0.12 * Bk.ppm);
-    ctx.fillRect(bx + 0.2 * Bk.ppm, by, 0.1 * Bk.ppm, 1.15 * Bk.ppm);
-    ctx.fillRect(bx + 4.9 * Bk.ppm, by, 0.1 * Bk.ppm, 1.15 * Bk.ppm);
-    woodFloor(ctx, cam);
-  }
-
-  function woodFloor(ctx, cam) {
-    const { W, H, floorY } = cam;
-    ctx.fillStyle = vgrad(ctx, floorY, H, [[0, '#c98f55'], [1, '#8a5a2e']]);
-    ctx.fillRect(0, floorY, W, H - floorY);
-    ctx.strokeStyle = 'rgba(80,45,15,0.25)';
-    ctx.lineWidth = 1;
-    const vx = W / 2, vy = floorY - 0.6 * cam.ppm * 6;
-    for (let i = -30; i <= 30; i++) {
-      const x = W / 2 + i * 0.5 * cam.ppm;
-      ctx.beginPath();
-      const t0 = 0;
-      ctx.moveTo(TR.lerp(vx, x, (floorY - vy) / (H - vy)), floorY + t0);
-      ctx.lineTo(x, H);
-      ctx.stroke();
-    }
-    for (let k = 1; k < 6; k++) {
-      const y = floorY + (H - floorY) * Math.pow(k / 6, 1.6);
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    }
-    // Blå sikkerhedsmåtter
-    const mat = (x0, x1) => {
-      const y = cam.sy(TR.BED.floor);
-      ctx.fillStyle = '#2b5fa8';
-      ctx.fillRect(cam.sx(x0), y - 0.1 * cam.ppm, (x1 - x0) * cam.ppm, 0.2 * cam.ppm);
-      ctx.fillStyle = 'rgba(255,255,255,0.15)';
-      ctx.fillRect(cam.sx(x0), y - 0.1 * cam.ppm, (x1 - x0) * cam.ppm, 0.04 * cam.ppm);
-    };
-    mat(-5.2, -2.8); mat(2.8, 5.2);
   }
 
   // ---------- Solnedgang ----------
@@ -413,7 +306,6 @@
       if (id === 'sunset') return sunset(ctx, cam, t);
       if (id === 'aurora') return aurora(ctx, cam, t);
       if (id === 'final') return final(ctx, cam, t, athlete);
-      return hall(ctx, cam, t);
     },
     // Farver på trampolinens rammepuder pr. bane
     pad(id) { return { hall: '#1f6fd1', sunset: '#1f8a70', aurora: '#3a4f9b', final: '#d62839' }[id] || '#1f6fd1'; },
